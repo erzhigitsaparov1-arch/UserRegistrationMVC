@@ -1,0 +1,80 @@
+
+@model UserRegistrationMVC.ViewModels.RegisterViewModel
+
+@{
+    ViewData["Title"] = "Тіркелу";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+
+            <h2 class="text-center mb-4">Пайдаланушыны тіркеу</h2>
+
+            @if (ViewBag.Message != null)
+            {
+                <div class="alert alert-success">
+                    @ViewBag.Message
+                </div>
+            }
+
+            <form asp-controller="Account" asp-action="Register" method="post">
+
+                <div asp-validation-summary="All"
+                     class="text-danger mb-3"></div>
+
+                <div class="mb-3">
+                    <label asp-for="Name" class="form-label">Аты-жөні</label>
+                    <input asp-for="Name" class="form-control"
+                           placeholder="Атыңызды енгізіңіз" />
+                    <span asp-validation-for="Name"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control"
+                           placeholder="example@gmail.com" />
+                    <span asp-validation-for="Email"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Password" class="form-label">Құпиясөз</label>
+                    <input asp-for="Password" type="password"
+                           class="form-control" />
+                    <span asp-validation-for="Password"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="ConfirmPassword"
+                           class="form-label">Құпиясөзді қайталау</label>
+                    <input asp-for="ConfirmPassword" type="password"
+                           class="form-control" />
+                    <span asp-validation-for="ConfirmPassword"
+                          class="text-danger"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Age" class="form-label">Жасыңыз</label>
+                    <input asp-for="Age" type="number"
+                           class="form-control" />
+                    <span asp-validation-for="Age"
+                          class="text-danger"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100">
+                    Тіркелу
+                </button>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}
