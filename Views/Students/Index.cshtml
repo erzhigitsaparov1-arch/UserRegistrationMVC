@@ -1,0 +1,65 @@
+
+@model IEnumerable<UserRegistrationMVC.Models.ApplicationUser>
+
+@{
+    ViewData["Title"] = "Студенттер тізімі";
+}
+
+<div class="container mt-4">
+
+    <h2 class="mb-4">Студенттер тізімі</h2>
+
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger">
+            @TempData["Error"]
+        </div>
+    }
+
+    <table class="table table-bordered table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Аты</th>
+                <th>Тегі</th>
+                <th>Email</th>
+                <th>Әрекет</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var student in Model)
+            {
+                <tr>
+                    <td>@student.FirstName</td>
+                    <td>@student.LastName</td>
+                    <td>@student.Email</td>
+
+                    <td>
+                        @if (User.IsInRole("Admin"))
+                        {
+                            <form asp-controller="Students"
+                                  asp-action="Delete"
+                                  method="post">
+
+                                <input type="hidden"
+                                       name="id"
+                                       value="@student.Id" />
+
+                                <button type="submit"
+                                        class="btn btn-danger btn-sm">
+                                    Өшіру
+                                </button>
+                            </form>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    @if (!Model.Any())
+    {
+        <p class="text-muted">Әзірге студенттер тіркелмеген.</p>
+    }
+
+</div>
