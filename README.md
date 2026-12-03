@@ -1,52 +1,34 @@
-
 # UserRegistrationMVC
 
-## Жоба туралы
-Бұл жоба ASP.NET Core Identity көмегімен пайдаланушыларды тіркеу және жүйеге кіру үшін жасалған.
+## 1. Жоба туралы
+ASP.NET Core MVC және Identity негізінде жасалған пайдаланушыларды тіркеу және басқару жүйесі.
 
-## Қолданылған технологиялар
+## 2. Технологиялар
 - C#
-- ASP.NET Core MVC
+- ASP.NET Core MVC (.NET 10)
 - ASP.NET Core Identity
 - Entity Framework Core
-- Microsoft SQL Server
+- Microsoft SQL Server LocalDB
 - Bootstrap
 
-## Жобаның мүмкіндіктері
-- Жаңа пайдаланушыны тіркеу
+## 3. Мүмкіндіктері
+- Пайдаланушыны тіркеу
 - Жүйеге кіру және шығу
-- Құпиясөзді тексеру
+- Email және құпиясөзді тексеру
 - Student және Admin рөлдері
-- Рөлдер бойынша қолжетімділікті басқару
 - Студенттер тізімін көрсету
-- Пайдаланушыларды өшіру
+- Admin арқылы пайдаланушыны өшіру
 
-## Рөлдер
+## 4. Жүйелік талаптар
+- Windows
+- .NET 10 SDK
+- SQL Server LocalDB
+- Visual Studio немесе Visual Studio Code
 
-### Admin
-- Студенттер тізімін көреді
-- Пайдаланушыларды өшіре алады
-
-### Student
-- Студенттер тізімін көреді
-- Пайдаланушыларды өшіре алмайды
-
-## Дерекқор
-Microsoft SQL Server (LocalDB)
-
-## Жобаны іске қосу
+## 5. Орнату және іске қосу
 
 ```bash
+git clone https://github.com/erzhigitsaparov1-arch/UserRegistrationMVC.git
+cd UserRegistrationMVC
 dotnet restore
 dotnet build
-dotnet run
-```
-
-## Дерекқорды жаңарту
-
-```bash
-dotnet ef database update
-```
-
-## Автор
-Сапар Ержігіт

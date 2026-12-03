@@ -1,5 +1,4 @@
-
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
 namespace UserRegistrationMVC.Models
 {
@@ -15,7 +14,7 @@ namespace UserRegistrationMVC.Models
         [EmailAddress(ErrorMessage = "Email форматы дұрыс емес")]
         public string Email { get; set; } = string.Empty;
 
-        [Required(ErrorMessage = "Құпиясөз енгізіңіз")]
+        [Required(ErrorMessage = "Құпиясөзді енгізіңіз")]
         [MinLength(8, ErrorMessage = "Құпиясөз кемінде 8 таңбадан тұруы керек")]
         [DataType(DataType.Password)]
         public string Password { get; set; } = string.Empty;
