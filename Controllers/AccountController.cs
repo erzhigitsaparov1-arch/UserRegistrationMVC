@@ -1,4 +1,6 @@
 
+using Microsoft.EntityFrameworkCore;
+using Microsoft.Data.SqlClient;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
 using UserRegistrationMVC.Models;
@@ -35,6 +37,15 @@ namespace UserRegistrationMVC.Controllers
                 return View(model);
             }
 
+            // Email бұрын тіркелгенін тексеру
+            var existingUser = await _userManager.FindByNameAsync(model.Email);
+
+            if (existingUser != null)
+            {
+                ModelState.AddModelError("Email", "Бұл Email бұрын тіркелген.");
+                return View(model);
+            }
+
             // Жаңа пайдаланушыны құру
             var user = new ApplicationUser
             {
@@ -45,7 +56,19 @@ namespace UserRegistrationMVC.Controllers
             };
 
             // Пайдаланушыны дерекқорға сақтау
-            var result = await _userManager.CreateAsync(user, model.Password);
+            IdentityResult result;
+
+            try
+            {
+                result = await _userManager.CreateAsync(user, model.Password);
+            }
+            catch (DbUpdateException ex) when
+                (ex.InnerException is SqlException sqlEx &&
+                (sqlEx.Number == 2601 || sqlEx.Number == 2627))
+            {
+                ModelState.AddModelError("Email", "Бұл Email бұрын тіркелген.");
+                return View(model);
+            }
 
             if (result.Succeeded)
             {
@@ -73,7 +96,15 @@ namespace UserRegistrationMVC.Controllers
             // Тіркелу кезіндегі қателерді көрсету
             foreach (var error in result.Errors)
             {
-                ModelState.AddModelError("", error.Description);
+                if (error.Code == "DuplicateUserName" ||
+                    error.Code == "DuplicateEmail")
+                {
+                    ModelState.AddModelError("Email", "Бұл Email бұрын тіркелген.");
+                }
+                else
+                {
+                    ModelState.AddModelError("", error.Description);
+                }
             }
 
             return View(model);
