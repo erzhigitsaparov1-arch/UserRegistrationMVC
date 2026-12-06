@@ -11,5 +11,7 @@ namespace UserRegistrationMVC.Data
             : base(options)
         {
         }
+
+        public DbSet<Student> Students { get; set; }
     }
 }

@@ -1,5 +1,5 @@
 
-@model IEnumerable<UserRegistrationMVC.Models.ApplicationUser>
+@model UserRegistrationMVC.Models.StudentsIndexViewModel
 
 @{
     ViewData["Title"] = "Студенттер тізімі";
@@ -9,6 +9,22 @@
 
     <h2 class="mb-4">Студенттер тізімі</h2>
 
+    @if (User.IsInRole("Admin"))
+    {
+        <div class="mb-3">
+            <a asp-action="Create" class="btn btn-success">
+                + Студент қосу
+            </a>
+        </div>
+    }
+
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success">
+            @TempData["Success"]
+        </div>
+    }
+
     @if (TempData["Error"] != null)
     {
         <div class="alert alert-danger">
@@ -16,50 +32,156 @@
         </div>
     }
 
-    <table class="table table-bordered table-striped">
-        <thead class="table-dark">
-            <tr>
-                <th>Аты</th>
-                <th>Тегі</th>
-                <th>Email</th>
-                <th>Әрекет</th>
-            </tr>
-        </thead>
+    <form asp-action="Index" method="get" class="mb-4">
+        <div class="input-group">
 
-        <tbody>
-            @foreach (var student in Model)
-            {
-                <tr>
-                    <td>@student.FirstName</td>
-                    <td>@student.LastName</td>
-                    <td>@student.Email</td>
+            <input type="text"
+                   name="searchString"
+                   value="@Model.SearchString"
+                   class="form-control"
+                   placeholder="Аты, тегі немесе мамандығы..." />
 
-                    <td>
+            <button type="submit" class="btn btn-primary">
+                Іздеу
+            </button>
+
+            <a asp-action="Index"
+               class="btn btn-secondary">
+                Тазалау
+            </a>
+
+        </div>
+    </form>
+
+    <p>
+        Жалпы студенттер саны:
+        <strong>@Model.TotalCount</strong>
+    </p>
+
+    @if (Model.Students.Any())
+    {
+        <div class="table-responsive">
+
+            <table class="table table-bordered table-striped align-middle">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>Аватар</th>
+                        <th>Аты</th>
+                        <th>Тегі</th>
+                        <th>Мамандығы</th>
+                        <th>Email</th>
+
                         @if (User.IsInRole("Admin"))
                         {
-                            <form asp-controller="Students"
-                                  asp-action="Delete"
-                                  method="post">
-
-                                <input type="hidden"
-                                       name="id"
-                                       value="@student.Id" />
-
-                                <button type="submit"
-                                        class="btn btn-danger btn-sm">
-                                    Өшіру
-                                </button>
-                            </form>
+                            <th>Әрекет</th>
                         }
-                    </td>
-                </tr>
-            }
-        </tbody>
-    </table>
+                    </tr>
+                </thead>
 
-    @if (!Model.Any())
+                <tbody>
+
+                    @foreach (var student in Model.Students)
+                    {
+                        <tr>
+
+                            <td>
+                                @if (!string.IsNullOrEmpty(student.ProfileImagePath))
+                                {
+                                    <img src="@student.ProfileImagePath"
+                                         alt="Студент аватары"
+                                         width="55"
+                                         height="55"
+                                         class="rounded-circle"
+                                         style="object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <span class="text-muted">
+                                        Сурет жоқ
+                                    </span>
+                                }
+                            </td>
+
+                            <td>@student.FirstName</td>
+
+                            <td>@student.LastName</td>
+
+                            <td>@student.Specialty</td>
+
+                            <td>@student.Email</td>
+
+                            @if (User.IsInRole("Admin"))
+                            {
+                                <td>
+                                    <form asp-action="Delete"
+                                          method="post"
+                                          onsubmit="return confirm('Студентті өшіресіз бе?');">
+
+                                        <input type="hidden"
+                                               name="id"
+                                               value="@student.Id" />
+
+                                        <button type="submit"
+                                                class="btn btn-danger btn-sm">
+                                            Өшіру
+                                        </button>
+
+                                    </form>
+                                </td>
+                            }
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        <nav aria-label="Беттер">
+            <ul class="pagination justify-content-center">
+
+                @if (Model.HasPreviousPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-pageNumber="@(Model.PageNumber - 1)"
+                           asp-route-searchString="@Model.SearchString">
+                            Алдыңғы
+                        </a>
+                    </li>
+                }
+
+                <li class="page-item active">
+                    <span class="page-link">
+                        @Model.PageNumber / @Model.TotalPages
+                    </span>
+                </li>
+
+                @if (Model.HasNextPage)
+                {
+                    <li class="page-item">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-pageNumber="@(Model.PageNumber + 1)"
+                           asp-route-searchString="@Model.SearchString">
+                            Келесі
+                        </a>
+                    </li>
+                }
+
+            </ul>
+        </nav>
+
+    }
+    else
     {
-        <p class="text-muted">Әзірге студенттер тіркелмеген.</p>
+        <div class="alert alert-warning">
+            Студенттер табылмады.
+        </div>
     }
 
 </div>
